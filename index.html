@@ -3,10 +3,16 @@
 
 <head>
   <meta charset="utf-8" />
-  <meta name="description"
-    content="InkWorld 1.0: A Chinese Painting World Model with Long-Horizon Consistency" />
+  <meta name="description" content="InkWorld uses layer-stratified flow matching for controllable video generation from traditional Chinese paintings." />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>InkWorld 1.0: A Chinese Painting World Model with Long-Horizon Consistency</title>
+  <title>InkWorld: Layer-Curation-Guided Flow Matching for Controllable Chinese-Painting Video Generation</title>
+  <meta name="citation_title" content="InkWorld: Layer-Curation-Guided Flow Matching for Controllable Chinese-Painting Video Generation" />
+  <meta name="citation_author" content="Shuchun Liu" />
+  <meta name="citation_author" content="Fan Shi" />
+  <meta name="citation_author" content="Pan He" />
+  <meta name="citation_author" content="Tiancheng Yuan" />
+  <meta name="citation_author" content="Xuhui Fan" />
+  <meta name="citation_author" content="Bin Li" />
 
   <!-- FONTS & STYLES -->
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans" rel="stylesheet">
@@ -19,8 +25,8 @@
   <style>
     .hero-ink {
       position: relative;
-      height: 38vh;
-      min-height: 0;
+      min-height: 38vh;
+      padding: clamp(2.25rem, 6vw, 4rem) 1.5rem;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -31,6 +37,47 @@
         radial-gradient(circle at 50% 82%, rgba(112, 101, 88, 0.10) 0%, rgba(112, 101, 88, 0) 38%),
         linear-gradient(135deg, #f7f2e9 0%, #ede4d4 54%, #ddcfb8 100%);
       box-shadow: inset 0 -28px 56px rgba(72, 63, 52, 0.06);
+    }
+
+    .hero-paper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 62rem;
+      margin-inline: auto;
+      color: #3f372f;
+    }
+
+    .hero-paper .title {
+      margin-bottom: 1.5rem;
+      color: #2f2a24;
+      font-size: clamp(1.85rem, 4vw, 2.8rem);
+      line-height: 1.13;
+      text-wrap: balance;
+    }
+
+    .paper-authors {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.35rem 1rem;
+      margin-bottom: 0.8rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .paper-affiliations {
+      margin-bottom: 0.85rem;
+    }
+
+    .paper-author-note {
+      margin-bottom: 1.25rem;
+      color: #54483d;
+    }
+
+    .paper-author-note a {
+      color: inherit;
+      text-decoration: underline;
     }
 
     .hero-ink::before,
@@ -74,22 +121,32 @@
 
 <body>
 
-  <section class="hero hero-ink">
-    <div class="has-text-centered" style="position: relative; z-index: 1; width: 100%; padding: 0 1.5rem;">
-      <h1 class="title is-1"
-        style="font-size: 2.8rem; font-weight: 700; margin-bottom: 0.4rem; color: #2f2a24; letter-spacing: 1px;">
-        InkWorld 1.0</h1>
-      <p style="font-size: 1.2rem; color: #5e564a; margin-bottom: 0.3rem; font-weight: 400;">
-        A Chinese Painting World Model with Long-Horizon Consistency</p>
-      <p style="font-size: 1rem; color: #7a705f; margin-bottom: 0.8rem;">
-        <em>Anonymous Submission</em>
+  <section class="hero hero-ink" aria-labelledby="paper-title">
+    <div class="hero-paper has-text-centered">
+      <h1 class="title is-1" id="paper-title">InkWorld: Layer-Curation-Guided Flow Matching for Controllable Chinese-Painting Video Generation</h1>
+      <ul class="paper-authors" aria-label="Authors">
+        <li><span class="paper-author-name">Shuchun Liu</span><sup>1†</sup></li>
+        <li><span class="paper-author-name">Fan Shi</span><sup>1,2†</sup></li>
+        <li><span class="paper-author-name">Pan He</span><sup>3</sup></li>
+        <li><span class="paper-author-name">Tiancheng Yuan</span><sup>1</sup></li>
+        <li><span class="paper-author-name">Xuhui Fan</span><sup>4</sup></li>
+        <li><span class="paper-author-name">Bin Li</span><sup>1*</sup></li>
+      </ul>
+      <ul class="paper-affiliations" aria-label="Affiliations">
+        <li><sup>1</sup> College of Computer Science and Artificial Intelligence, Fudan University</li>
+        <li><sup>2</sup> College of Computer and Data Science, Fuzhou University</li>
+        <li><sup>3</sup> Department of Computer Science and Software Engineering, Auburn University</li>
+        <li><sup>4</sup> School of Computing, Macquarie University</li>
+      </ul>
+      <p class="paper-author-note">
+        <span>† Equal contribution</span> · <span>* Corresponding author <a href="mailto:libin@fudan.edu.cn">Bin Li</a></span>
       </p>
-      <p><!-- 这里要改 -->
+      <p>
         <a href="https://github.com/inkworlds/inkworlds.github.io"
           class="button is-dark is-small is-rounded"
           style="border: 1px solid rgba(92, 84, 72, 0.22); background: rgba(47, 42, 36, 0.92); color: #f6f1e8;">
           <span class="icon"><i class="fab fa-github"></i></span><span>GitHub</span>
-        </a><!-- 这里要改 -->
+        </a>
       </p>
     </div>
   </section>
@@ -101,31 +158,27 @@
     <div class="container is-max-desktop">
       <h2 class="title is-2 has-text-centered">Abstract</h2>
 
-      <!-- Abstract Text -->
-      <div class="content has-text-justified">
-        <p>
-          Traditional Chinese painting represents a unique visual expression system, 
-          characterized by a scattered perspective and compositional spatial organization, 
-          which often differs from the geometric assumptions of real-world scenes. Recent 
-          advances in generative video models have enabled Chinese paintings to come alive 
-          as dynamic, controllable visual content, a capability that is increasingly in demand. 
-          However, existing approaches often suffer from consistency issues, stemming from the 
-          lack of appropriate modeling of the underlying compositional structure and perspective 
-          principles in Chinese paintings. To this end, we propose <strong>InkWorld</strong>, a 
-          world model for consistent video generation for Chinese painting. Our key idea is to 
-          explicitly incorporate layer-wise compositional structures into the learning process 
-          without introducing additional architectural complexity. To achieve this, we decompose 
-          each training video into multiple semantic layers with both static structures and dynamic 
-          elements, and translate this decomposition into spatial weighting maps in the latent space. 
-          Based on this design, we introduce a layer-aware loss stratification mechanism, which reweights 
-          the velocity prediction objective to emphasize structurally stable regions and preserves dynamic 
-          expressiveness through mean normalization. In addition, we develop a unified control framework to 
-          jointly model camera motion and scene dynamics. Camera trajectories are represented using Plücker 
-          coordinates and integrated into Transformer attention, while motion-aware conditioning enables 
-          fine-grained temporal control across regions with varying dynamics. Our approach is model-agnostic 
-          and can be integrated into existing diffusion or flow-based video generation frameworks. 
-          The experimental analysis demonstrates that InkWorld effectively improves consistency for 
-          dynamic Chinese painting generation, providing a principled solution for modeling such a visual expression system.
+      <div class="content">
+        <p id="paper-abstract">
+          Traditional Chinese painting represents a unique visual expression system, characterized by a
+          scattered perspective and compositional spatial organization, which often differs from the geometric
+          assumptions of real-world scenes. Recent advances in video generation have enabled Chinese paintings
+          to come alive as dynamic, controllable visual content, a capability that is increasingly in demand.
+          However, existing approaches often suffer from consistency issues, stemming from the lack of
+          appropriate modeling of the underlying compositional structure and perspective principles in Chinese
+          paintings. To this end, we propose <strong>InkWorld</strong> for consistent Chinese painting video
+          generation, which incorporates layer-wise compositional priors into training without requiring
+          inference-time segmentation or restoration modules. In InkWorld, each training video is decomposed
+          into multiple semantic layers that encode static structures and dynamic elements, and translated
+          into spatial weighting maps in the latent space. We introduce a layer-aware loss stratification
+          mechanism, which reweights the velocity prediction objective to emphasize structurally stable
+          regions and preserves dynamic expressiveness through mean normalization. We also develop a
+          conditioning framework for camera motion and global motion intensity. Camera trajectories are
+          represented using dense Plücker ray fields and integrated into the attention of Transformer blocks,
+          while motion-aware conditioning provides clip-level control over overall motion intensity. The
+          proposed objective is compatible with flow-based video generation backbones. The experimental
+          analysis demonstrates improvements on several temporal and perceptual consistency metrics for
+          dynamic Chinese painting generation.
         </p>
       </div>
 
@@ -363,6 +416,8 @@ Please apply the same scoring standards consistently across all models to ensure
     <div class="container is-max-desktop">
       <h2 class="title is-3">Acknowledgement</h2>
       <div class="content has-text-justified">
+
+        <p id="paper-funding">This work was supported in part by the STCSM Shanghai Sci-tech Co-research Program (No.25HB2703000) and the Program for Professor of Special Appointment (Eastern Scholar) at Shanghai Institutions of Higher Learning.</p>
 
         <p>We would like to express our gratitude to:</p>
 
