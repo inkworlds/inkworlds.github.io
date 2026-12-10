@@ -16,7 +16,7 @@
   <meta property="og:title" content="InkWorld 1.0">
   <meta property="og:description" content="Controllable video generation from traditional Chinese paintings.">
   <meta property="og:image" content="https://inkworlds.github.io/static/art/thousand-li-hero.webp">
-  <link rel="stylesheet" href="static/css/handscroll.css?v=4">
+  <link rel="stylesheet" href="static/css/handscroll.css?v=5">
   <script>
     document.documentElement.classList.add("deck-pending");
     document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("deck-pending"), { once: true });
@@ -139,6 +139,15 @@
             <div class="method-copy">
               <h3>Layer-stratified consistency loss</h3>
               <p>The layer curation pipeline turns semantic and motion cues into spatial weights for the flow-matching objective. Mean normalization retains motion in dynamic regions while the objective emphasizes structurally stable regions.</p>
+              <details class="method-evidence">
+                <summary>View layer maps and motion scores</summary>
+                <figure class="technical-figure">
+                  <a href="static/imgs/tagging_sample.png" aria-label="Open the layer maps and motion scores figure at full size">
+                    <img src="static/imgs/tagging_sample.png" width="2530" height="1246" loading="lazy" alt="Chinese painting scenes paired with color-coded layer maps and motion scores">
+                  </a>
+                  <figcaption>Representative scenes and their layer-wise motion scores.</figcaption>
+                </figure>
+              </details>
             </div>
             <figure class="technical-figure">
               <a href="static/imgs/structure.png" aria-label="Open the model architecture diagram at full size">
@@ -155,17 +164,53 @@
       <div class="shell">
         <div class="section-kicker" lang="zh-Hans">数据集</div>
         <h2 id="dataset-title">Training data</h2>
-        <article class="method-row">
-          <div class="method-copy">
-            <p>The InkWorld dataset includes collected online animation and synthetic videos based on digitized Chinese paintings. Camera traversal, semantic layers, and motion scores provide training supervision.</p>
-          </div>
-          <figure class="technical-figure">
-            <a href="static/imgs/tagging_sample.png" aria-label="Open the dataset annotation figure at full size">
-              <img src="static/imgs/tagging_sample.png" width="2530" height="1246" loading="lazy" alt="Sample InkWorld training clips with semantic layer and motion annotations">
-            </a>
-            <figcaption>Representative examples from the InkWorld dataset.</figcaption>
-          </figure>
-        </article>
+        <p class="dataset-intro">InkWorld combines collected animation with synthetic clips conditioned on crops of digitized Chinese paintings. Explore four handscrolls used to prepare those source crops.</p>
+        <div class="dataset-scrolls">
+          <a class="dataset-scroll" href="static/art/handscrolls/thousand-li-full.jpg" target="_blank" rel="noopener" aria-label="Open the full handscroll A Thousand Li of Rivers and Mountains (new tab)">
+            <figure>
+              <div class="dataset-scroll-image">
+                <img src="static/art/handscrolls/thousand-li-detail.webp" width="1280" height="410" loading="lazy" alt="Mineral blue and green mountain peaks above broad waterways">
+              </div>
+              <figcaption>
+                <span><strong lang="zh-Hans">千里江山图</strong><cite>A Thousand Li of Rivers and Mountains</cite></span>
+                <span class="dataset-scroll-link" aria-hidden="true">Full scroll ↗</span>
+              </figcaption>
+            </figure>
+          </a>
+          <a class="dataset-scroll" href="static/art/handscrolls/fuchun-full.jpg" target="_blank" rel="noopener" aria-label="Open the full handscroll Dwelling in the Fuchun Mountains (new tab)">
+            <figure>
+              <div class="dataset-scroll-image">
+                <img src="static/art/handscrolls/fuchun-detail.webp" width="1280" height="410" loading="lazy" alt="Ink ridges and scattered trees in Dwelling in the Fuchun Mountains">
+              </div>
+              <figcaption>
+                <span><strong lang="zh-Hans">富春山居图（无用师卷）</strong><cite>Dwelling in the Fuchun Mountains</cite></span>
+                <span class="dataset-scroll-link" aria-hidden="true">Full scroll ↗</span>
+              </figcaption>
+            </figure>
+          </a>
+          <a class="dataset-scroll" href="static/art/handscrolls/huishan-full.jpg" target="_blank" rel="noopener" aria-label="Open the full handscroll Tea Gathering at Huishan (new tab)">
+            <figure>
+              <div class="dataset-scroll-image">
+                <img src="static/art/handscrolls/huishan-detail.webp" width="1253" height="480" loading="lazy" alt="A group gathered for tea beneath pine trees near a hillside">
+              </div>
+              <figcaption>
+                <span><strong lang="zh-Hans">惠山茶会图</strong><cite>Tea Gathering at Huishan</cite></span>
+                <span class="dataset-scroll-link" aria-hidden="true">Full scroll ↗</span>
+              </figcaption>
+            </figure>
+          </a>
+          <a class="dataset-scroll" href="static/art/handscrolls/huqiu-full.jpg" target="_blank" rel="noopener" aria-label="Open the full handscroll Views of Huqiu (new tab)">
+            <figure>
+              <div class="dataset-scroll-image">
+                <img src="static/art/handscrolls/huqiu-detail.webp" width="1280" height="410" loading="lazy" alt="Pavilions and paths scattered among wooded hills in Views of Huqiu">
+              </div>
+              <figcaption>
+                <span><strong lang="zh-Hans">虎丘图卷</strong><cite>Views of Huqiu</cite></span>
+                <span class="dataset-scroll-link" aria-hidden="true">Full scroll ↗</span>
+              </figcaption>
+            </figure>
+          </a>
+        </div>
       </div>
     </section>
 
