@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="InkWorld uses layer-stratified flow matching for controllable video generation from traditional Chinese paintings.">
-  <meta name="theme-color" content="#1d2822">
+  <meta name="theme-color" content="#f8f6ee">
   <title>InkWorld: Layer-Curation-Guided Flow Matching for Controllable Chinese-Painting Video Generation</title>
   <meta name="citation_title" content="InkWorld: Layer-Curation-Guided Flow Matching for Controllable Chinese-Painting Video Generation">
   <meta name="citation_author" content="Shuchun Liu">
@@ -16,256 +16,295 @@
   <meta property="og:title" content="InkWorld 1.0">
   <meta property="og:description" content="Controllable video generation from traditional Chinese paintings.">
   <meta property="og:image" content="https://inkworlds.github.io/static/art/thousand-li-hero.webp">
-  <link rel="stylesheet" href="static/css/handscroll.css?v=5">
-  <script>
-    document.documentElement.classList.add("deck-pending");
-    document.addEventListener("DOMContentLoaded", () => document.documentElement.classList.remove("deck-pending"), { once: true });
-  </script>
-  <script src="static/js/exhibition.js?v=5" defer></script>
-  <script src="static/js/handscroll.js?v=2" defer></script>
+  <link rel="stylesheet" href="static/css/handscroll.css?v=6">
+  <script src="static/js/exhibition.js?v=6" defer></script>
+  <script src="static/js/handscroll.js?v=6" defer></script>
 </head>
-<body>
-  <div id="exhibition">
-  <a class="skip-link" href="#main">Skip to chapter content</a>
-  <header class="site-header" id="top">
-    <div class="shell header-inner">
-      <a class="brand" href="#film" aria-label="InkWorld home">
-        <span class="seal" lang="zh-Hans" aria-hidden="true"><span>墨</span><span>境</span></span>
-        <span>InkWorld</span>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="article" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 5C9 3 6 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1.1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2 1.9-.6 4-.6 5.9 0C17.2 5 18.2 5.3 18.2 5.3c.6 1.6.2 2.8.1 3.1a4.5 4.5 0 0 1 1.2 3.2c0 4.5-2.7 5.5-5.3 5.8.4.4.8 1 .8 2.1v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner shell">
+      <a class="brand" href="#overview" aria-label="InkWorld home">
+        <span class="seal" lang="zh-Hans" aria-hidden="true">墨境</span>InkWorld
       </a>
-      <nav class="site-nav" aria-label="Project">
-        <a href="#film">Film</a>
-        <a href="#overview">Overview</a>
+      <nav class="site-nav" id="site-nav" aria-label="Project">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#demos">Demos</a>
         <a href="#abstract">Abstract</a>
+        <a href="#dataset">Handscrolls</a>
         <a href="#method">Method</a>
-        <a href="#dataset">Data</a>
-        <a href="#examples">Examples</a>
+        <a href="#citation">Citation</a>
       </nav>
-      <a class="button button-paper" href="https://openreview.net/forum?id=uuUjdY8m8L">Read the paper <span aria-hidden="true">↗</span></a>
+      <a class="repo-link" href="https://github.com/inkworlds/inkworlds.github.io" target="_blank" rel="noopener" aria-label="View this site on GitHub">
+        <svg aria-hidden="true"><use href="#github"/></svg> GitHub <svg aria-hidden="true"><use href="#external"/></svg>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+      </button>
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section id="film" class="film-panel dark-section" data-panel aria-labelledby="film-title">
-      <div class="film-inner">
-        <header class="film-heading">
-          <img class="film-wordmark" src="static/art/inkworld-brush.webp" width="840" height="176" alt="InkWorld 1.0">
-          <div class="film-title">
-            <span lang="zh-Hans">展卷入境</span>
-            <h1 id="film-title">The project film</h1>
-          </div>
-        </header>
-        <figure class="film-frame">
-          <video id="project-film" controls playsinline preload="none"
-            width="960" height="544" style="aspect-ratio: 960 / 544"
-            poster="static/art/project-film-poster.webp?v=qingming-960x544-20261212"
+    <section id="overview" aria-labelledby="paper-title">
+      <div class="landscape" aria-hidden="true">
+        <div class="riverbank"></div>
+        <div class="peaks"></div>
+      </div>
+      <div class="masthead shell">
+        <h1 id="paper-title">
+          <img src="static/art/inkworld-brush.webp" class="wordmark" width="840" height="176" alt="InkWorld 1.0">
+          <span>Layer-Curation-Guided Flow Matching<br class="title-break"> for Controllable <span class="term">Chinese-Painting</span> Video Generation</span>
+        </h1>
+        <ul class="authors" aria-label="Authors">
+          <li>Shuchun Liu<sup>1†</sup></li>
+          <li>Fan Shi<sup>1,2†</sup></li>
+          <li>Pan He<sup>3</sup></li>
+          <li>Tiancheng Yuan<sup>1</sup></li>
+          <li>Xuhui Fan<sup>4</sup></li>
+          <li>Bin Li<sup>1*</sup></li>
+        </ul>
+        <ul class="institutions" aria-label="Institutions">
+          <li><sup>1</sup>Fudan University</li>
+          <li><sup>2</sup>Fuzhou University</li>
+          <li><sup>3</sup>Auburn University</li>
+          <li><sup>4</sup>Macquarie University</li>
+        </ul>
+        <div class="paper-links">
+          <a class="button primary" href="https://openreview.net/forum?id=uuUjdY8m8L" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#article"/></svg> Paper
+          </a>
+          <a class="button" id="evaluation-protocols" href="static/pdfs/InkWorld_Supplement.pdf" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#book"/></svg> Supplement
+          </a>
+          <a class="button" href="#demos"><svg aria-hidden="true"><use href="#play"/></svg> View demos</a>
+        </div>
+      </div>
+      <figure id="film" class="film">
+        <div class="film-frame">
+          <video id="project-film" controls playsinline preload="metadata"
+            width="960" height="544" poster="static/art/project-film-poster.webp?v=qingming-960x544-20261212"
             aria-label="InkWorld project film featuring the Qingming handscroll"
             src="static/videos/inkworld-project-film.mp4?v=qingming-960x544-20261212">
             <a href="static/videos/inkworld-project-film.mp4?v=qingming-960x544-20261212">Open the project film</a>
           </video>
-        </figure>
-        <p class="film-credits"><a href="static/audio/credits.html">Sound credits</a></p>
-      </div>
-    </section>
-    <section class="masthead" id="overview" data-panel aria-labelledby="paper-title">
-      <div class="shell masthead-grid">
-        <div class="paper-heading">
-          <h1 id="paper-title">
-            <img class="wordmark" src="static/art/inkworld-brush.webp" width="840" height="176" alt="InkWorld 1.0">
-            <span class="paper-title">Layer-Curation-Guided Flow Matching for Controllable Chinese-Painting Video Generation</span>
-          </h1>
-          <ul class="authors" aria-label="Authors">
-            <li>Shuchun Liu<sup>1†</sup></li>
-            <li>Fan Shi<sup>1,2†</sup></li>
-            <li>Pan He<sup>3</sup></li>
-            <li>Tiancheng Yuan<sup>1</sup></li>
-            <li>Xuhui Fan<sup>4</sup></li>
-            <li>Bin Li<sup>1*</sup></li>
-          </ul>
-          <div class="paper-links">
-            <a id="evaluation-protocols" href="static/pdfs/InkWorld_Supplement.pdf">Supplementary PDF <span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/inkworlds/inkworlds.github.io">GitHub <span aria-hidden="true">↗</span></a>
-            <a href="#film">Project film <span aria-hidden="true">▷</span></a>
-          </div>
         </div>
-        <figure class="scroll-art">
-          <div class="scroll-mount">
-            <img src="static/art/thousand-li-hero.webp" width="1940" height="700" fetchpriority="high" alt="A river and a bridge winding between mineral-blue and green mountain peaks in A Thousand Li of Rivers and Mountains">
-            <span class="scroll-inscription" lang="zh-Hant" aria-hidden="true">千里江山圖</span>
-          </div>
-          <figcaption><cite>A Thousand Li of Rivers and Mountains</cite><span>Wang Ximeng · Northern Song</span></figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="paper-section" id="abstract" data-panel aria-labelledby="abstract-title">
-      <div class="shell abstract-grid">
-        <div class="abstract-side">
-          <div class="section-kicker" lang="zh-Hans">研究摘要</div>
-          <h2 id="abstract-title">Abstract</h2>
-          <div class="affiliations">
-            <ol aria-label="Affiliations">
-              <li>College of Computer Science and Artificial Intelligence, Fudan University</li>
-              <li>College of Computer and Data Science, Fuzhou University</li>
-              <li>Department of Computer Science and Software Engineering, Auburn University</li>
-              <li>School of Computing, Macquarie University</li>
-            </ol>
-            <p>† Equal contribution<br>* Corresponding author Bin Li</p>
-          </div>
-        </div>
-        <div class="abstract-copy" id="paper-abstract">
-          <p>Traditional Chinese painting represents a unique visual expression system, characterized by a scattered perspective and compositional spatial organization, which often differs from the geometric assumptions of real-world scenes. Recent advances in video generation have enabled Chinese paintings to come alive as dynamic, controllable visual content, a capability that is increasingly in demand. However, existing approaches often suffer from consistency issues, stemming from the lack of appropriate modeling of the underlying compositional structure and perspective principles in Chinese paintings.</p>
-          <p>To this end, we propose <strong>InkWorld</strong> for consistent Chinese painting video generation, which incorporates layer-wise compositional priors into training without requiring inference-time segmentation or restoration modules. In InkWorld, each training video is decomposed into multiple semantic layers that encode static structures and dynamic elements, and translated into spatial weighting maps in the latent space. We introduce a layer-aware loss stratification mechanism, which reweights the velocity prediction objective to emphasize structurally stable regions and preserves dynamic expressiveness through mean normalization.</p>
-          <p>We also develop a conditioning framework for camera motion and global motion intensity. Camera trajectories are represented using dense Plücker ray fields and integrated into the attention of Transformer blocks, while motion-aware conditioning provides clip-level control over overall motion intensity. The proposed objective is compatible with flow-based video generation backbones. The experimental analysis demonstrates improvements on several temporal and perceptual consistency metrics for dynamic Chinese painting generation.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="paper-section method-section" id="method" data-panel aria-labelledby="method-title">
-      <div class="shell">
-        <div class="section-kicker" lang="zh-Hans">模型方法</div>
-        <h2 id="method-title">The method</h2>
-        <div class="method-pair">
-          <article class="method-row">
-            <div class="method-copy">
-              <h3>Camera and motion control</h3>
-              <p>InkWorld animates Chinese paintings with controls for camera translation, orientation, and clip-level motion intensity. Dense Plücker ray fields encode the camera trajectory.</p>
-            </div>
-            <figure class="technical-figure">
-              <a href="static/imgs/overview.png" aria-label="Open the camera and motion control diagram at full size">
-                <img src="static/imgs/overview.png" width="1871" height="793" loading="lazy" alt="InkWorld interface and generated results for different camera and motion controls">
-              </a>
-              <figcaption>Text or image conditions with camera and motion-intensity controls.</figcaption>
-            </figure>
-          </article>
-          <article class="method-row">
-            <div class="method-copy">
-              <h3>Layer-stratified consistency loss</h3>
-              <p>The layer curation pipeline turns semantic and motion cues into spatial weights for the flow-matching objective. Mean normalization retains motion in dynamic regions while the objective emphasizes structurally stable regions.</p>
-              <details class="method-evidence">
-                <summary>View layer maps and motion scores</summary>
-                <figure class="technical-figure">
-                  <a href="static/imgs/tagging_sample.png" aria-label="Open the layer maps and motion scores figure at full size">
-                    <img src="static/imgs/tagging_sample.png" width="2530" height="1246" loading="lazy" alt="Chinese painting scenes paired with color-coded layer maps and motion scores">
-                  </a>
-                  <figcaption>Representative scenes and their layer-wise motion scores.</figcaption>
-                </figure>
-              </details>
-            </div>
-            <figure class="technical-figure">
-              <a href="static/imgs/structure.png" aria-label="Open the model architecture diagram at full size">
-                <img src="static/imgs/structure.png" width="1779" height="954" loading="lazy" alt="InkWorld model architecture showing camera conditioning and construction of the layer-stratified loss">
-              </a>
-              <figcaption>Camera-conditioned inference and layer-stratified training loss.</figcaption>
-            </figure>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="paper-section dataset-section" id="dataset" data-panel aria-labelledby="dataset-title">
-      <div class="shell">
-        <div class="section-kicker" lang="zh-Hans">数据集</div>
-        <h2 id="dataset-title">Training data</h2>
-        <p class="dataset-intro">InkWorld combines collected animation with synthetic clips conditioned on crops of digitized Chinese paintings. Explore four handscrolls used to prepare those source crops.</p>
-        <div class="dataset-scrolls">
-          <a class="dataset-scroll" href="static/art/handscrolls/thousand-li-full.jpg" target="_blank" rel="noopener" aria-label="Open the full handscroll A Thousand Li of Rivers and Mountains (new tab)">
-            <figure>
-              <div class="dataset-scroll-image">
-                <img src="static/art/handscrolls/thousand-li-detail.webp" width="1280" height="410" loading="lazy" alt="Mineral blue and green mountain peaks above broad waterways">
-              </div>
-              <figcaption>
-                <span><strong lang="zh-Hans">千里江山图</strong><cite>A Thousand Li of Rivers and Mountains</cite></span>
-                <span class="dataset-scroll-link" aria-hidden="true">Full scroll ↗</span>
-              </figcaption>
-            </figure>
-          </a>
-          <a class="dataset-scroll" href="static/art/handscrolls/fuchun-full.jpg" target="_blank" rel="noopener" aria-label="Open the full handscroll Dwelling in the Fuchun Mountains (new tab)">
-            <figure>
-              <div class="dataset-scroll-image">
-                <img src="static/art/handscrolls/fuchun-detail.webp" width="1280" height="410" loading="lazy" alt="Ink ridges and scattered trees in Dwelling in the Fuchun Mountains">
-              </div>
-              <figcaption>
-                <span><strong lang="zh-Hans">富春山居图（无用师卷）</strong><cite>Dwelling in the Fuchun Mountains</cite></span>
-                <span class="dataset-scroll-link" aria-hidden="true">Full scroll ↗</span>
-              </figcaption>
-            </figure>
-          </a>
-          <a class="dataset-scroll" href="static/art/handscrolls/huishan-full.jpg" target="_blank" rel="noopener" aria-label="Open the full handscroll Tea Gathering at Huishan (new tab)">
-            <figure>
-              <div class="dataset-scroll-image">
-                <img src="static/art/handscrolls/huishan-detail.webp" width="1253" height="480" loading="lazy" alt="A group gathered for tea beneath pine trees near a hillside">
-              </div>
-              <figcaption>
-                <span><strong lang="zh-Hans">惠山茶会图</strong><cite>Tea Gathering at Huishan</cite></span>
-                <span class="dataset-scroll-link" aria-hidden="true">Full scroll ↗</span>
-              </figcaption>
-            </figure>
-          </a>
-          <a class="dataset-scroll" href="static/art/handscrolls/huqiu-full.jpg" target="_blank" rel="noopener" aria-label="Open the full handscroll Views of Huqiu (new tab)">
-            <figure>
-              <div class="dataset-scroll-image">
-                <img src="static/art/handscrolls/huqiu-detail.webp" width="1280" height="410" loading="lazy" alt="Pavilions and paths scattered among wooded hills in Views of Huqiu">
-              </div>
-              <figcaption>
-                <span><strong lang="zh-Hans">虎丘图卷</strong><cite>Views of Huqiu</cite></span>
-                <span class="dataset-scroll-link" aria-hidden="true">Full scroll ↗</span>
-              </figcaption>
-            </figure>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="examples-section dark-section" id="examples" data-panel aria-labelledby="examples-title">
-      <div class="shell">
-        <div class="section-kicker" lang="zh-Hans">影像展卷</div>
-        <div class="examples-heading">
+        <figcaption class="film-caption">
           <div>
-            <h2 id="examples-title">Video examples</h2>
-            <p>Browse generated clips from InkWorld and the Standard MSE baseline. The two collections show different scenes.</p>
+            <span lang="zh-Hans">清明上河图</span>
+            <h2>Along the River During the Qingming Festival</h2>
           </div>
-          <div class="example-switch" role="group" aria-label="Choose a video collection" hidden>
-            <button type="button" data-collection="slow" aria-pressed="true">InkWorld</button>
-            <button type="button" data-collection="quick" aria-pressed="false">Standard MSE</button>
-          </div>
+          <p>Follow the camera from Zhang Zeduan’s handscroll onto Rainbow Bridge. Orange highlights show the keyboard and mouse actions for each frame.</p>
+        </figcaption>
+        <div class="film-chapters" role="group" aria-label="Jump to a moment in the film" hidden>
+          <button type="button" data-time="0"><span>00:00</span>The handscroll</button>
+          <button type="button" data-time="9.5"><span>00:10</span>Rainbow Bridge</button>
+          <button type="button" data-time="18"><span>00:18</span>Market stalls</button>
+          <button type="button" data-time="30"><span>00:30</span>Above the crowd</button>
         </div>
-        <div class="example-frame">
-          <video id="example-player" controls playsinline preload="none" width="1280" height="720"
-            src="static/videos/slow/1.mp4" poster="static/art/demos/slow/1.webp" aria-label="InkWorld example 2"></video>
+      </figure>
+    </section>
+
+    <section id="demos" class="chapter shell" aria-labelledby="gallery-title">
+      <div id="examples" class="section-heading">
+        <div>
+          <h2 id="gallery-title"><span lang="zh-Hans">影像</span>Motion gallery</h2>
+          <p>Open a five-second clip to explore the motion. Each collection features different scenes.</p>
         </div>
-        <div class="example-toolbar" hidden>
-          <p id="example-status" class="example-status" role="status">InkWorld · Example 2 of 14</p>
-          <div class="example-arrows" role="group" aria-label="Browse more thumbnail previews">
-            <button type="button" id="example-prev" aria-label="Scroll to earlier thumbnails">←</button>
-            <button type="button" id="example-next" aria-label="Scroll to later thumbnails">→</button>
-          </div>
+        <div class="collection-switch" role="group" aria-label="Video collection" hidden>
+          <button type="button" data-collection="slow" aria-pressed="true">InkWorld</button>
+          <button type="button" data-collection="quick" aria-pressed="false">Standard MSE</button>
         </div>
-        <div class="example-strip" id="example-strip" aria-label="Video thumbnails" hidden></div>
-        <noscript><p><a href="static/videos/slow/1.mp4">Open InkWorld video</a> · <a href="static/videos/quick/1.mp4">Open Standard MSE video</a></p></noscript>
       </div>
+      <div id="gallery" class="gallery"></div>
+      <div class="gallery-footer" hidden>
+        <span class="gallery-status" role="status"></span>
+        <div class="gallery-actions">
+          <button class="circle" id="earlier-scenes" type="button" aria-label="Previous set of scenes"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button class="circle" id="later-scenes" type="button" aria-label="Next set of scenes"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <noscript>
+        <p><a href="static/videos/slow/1.mp4">InkWorld sample</a> · <a href="static/videos/quick/0.mp4">Standard MSE sample</a></p>
+      </noscript>
+    </section>
+
+    <section id="abstract" class="chapter shell paper-section" aria-labelledby="abstract-title">
+      <div class="abstract-side">
+        <h2 id="abstract-title"><span lang="zh-Hans">摘要</span>Abstract</h2>
+        <details class="research-team">
+          <summary>Authors &amp; affiliations</summary>
+          <ol>
+            <li>College of Computer Science and Artificial Intelligence, Fudan University</li>
+            <li>College of Computer and Data Science, Fuzhou University</li>
+            <li>Department of Computer Science and Software Engineering, Auburn University</li>
+            <li>School of Computing, Macquarie University</li>
+          </ol>
+          <p>† Shuchun Liu and Fan Shi contributed equally.<br>* Corresponding author Bin Li</p>
+        </details>
+      </div>
+      <div id="paper-abstract">
+        <p class="abstract-lead">A mountain ridge should hold its shape as the camera moves. A boat on the river should still be free to drift.</p>
+        <p>Chinese painters often combine several viewpoints in one scene. InkWorld learns which parts of a painting should stay stable and where motion can unfold. At generation time, the viewer can steer the camera and set the scene’s overall motion intensity.</p>
+        <details class="full-abstract">
+          <summary>Full paper abstract</summary>
+          <div class="abstract-copy">
+            <p>Traditional Chinese painting represents a unique visual expression system, characterized by a scattered perspective and compositional spatial organization, which often differs from the geometric assumptions of real-world scenes. Recent advances in video generation have enabled Chinese paintings to come alive as dynamic, controllable visual content, a capability that is increasingly in demand. However, existing approaches often suffer from consistency issues, stemming from the lack of appropriate modeling of the underlying compositional structure and perspective principles in Chinese paintings.</p>
+            <p>To this end, we propose <strong>InkWorld</strong> for consistent Chinese painting video generation, which incorporates layer-wise compositional priors into training without requiring inference-time segmentation or restoration modules. In InkWorld, each training video is decomposed into multiple semantic layers that encode static structures and dynamic elements, and translated into spatial weighting maps in the latent space. We introduce a layer-aware loss stratification mechanism, which reweights the velocity prediction objective to emphasize structurally stable regions and preserves dynamic expressiveness through mean normalization.</p>
+            <p>We also develop a conditioning framework for camera motion and global motion intensity. Camera trajectories are represented using dense Plücker ray fields and integrated into the attention of Transformer blocks, while motion-aware conditioning provides clip-level control over overall motion intensity. The proposed objective is compatible with flow-based video generation backbones. The experimental analysis demonstrates improvements on several temporal and perceptual consistency metrics for dynamic Chinese painting generation.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="dataset" class="chapter scroll-section" aria-labelledby="dataset-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div>
+            <h2 id="dataset-title"><span lang="zh-Hans">画卷</span>Source handscrolls</h2>
+            <p>InkWorld trains on collected animation and synthetic clips generated from details of Chinese paintings. Explore four of the source works below.</p>
+          </div>
+        </div>
+        <div class="scroll-picker" aria-label="Select a handscroll">
+          <a href="static/art/handscrolls/thousand-li-full.jpg" data-start="53">
+            <img src="static/art/handscrolls/thousand-li-detail.webp" width="1280" height="410" alt="" loading="lazy">
+            <span lang="zh-Hans">千里江山图</span>
+            <cite>A Thousand Li of Rivers and Mountains</cite>
+          </a>
+          <a href="static/art/handscrolls/fuchun-full.jpg" data-start="29">
+            <img src="static/art/handscrolls/fuchun-detail.webp" width="1280" height="410" alt="" loading="lazy">
+            <span lang="zh-Hans">富春山居图（无用师卷）</span>
+            <cite>Dwelling in the Fuchun Mountains</cite>
+          </a>
+          <a href="static/art/handscrolls/huishan-full.jpg" data-start="47">
+            <img src="static/art/handscrolls/huishan-detail.webp" width="1253" height="480" alt="" loading="lazy">
+            <span lang="zh-Hans">惠山茶会图</span>
+            <cite>Tea Gathering at Huishan</cite>
+          </a>
+          <a href="static/art/handscrolls/huqiu-full.jpg" data-start="42">
+            <img src="static/art/handscrolls/huqiu-detail.webp" width="1280" height="410" alt="" loading="lazy">
+            <span lang="zh-Hans">虎丘图卷</span>
+            <cite>Views of Huqiu</cite>
+          </a>
+        </div>
+        <figure class="viewer" hidden>
+          <div class="scroll-viewport" tabindex="0" role="region" aria-label="Handscroll detail. Drag or use the arrow keys to explore.">
+            <img id="painting" alt="" draggable="false">
+          </div>
+          <div class="scroll-position">
+            <div class="viewfinder" aria-hidden="true"></div>
+            <input type="range" id="scroll-slider" min="0" max="10000" value="5300" aria-label="Position in the handscroll">
+          </div>
+          <figcaption>
+            <p id="scroll-tip" role="status">Drag the painting or move the slider to explore.</p>
+            <a id="full-scroll" href="static/art/handscrolls/thousand-li-full.jpg" target="_blank" rel="noopener">Full scroll <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="method" class="chapter shell" aria-labelledby="method-title">
+      <h2 id="method-title"><span lang="zh-Hans">方法</span>How InkWorld works</h2>
+      <div class="method-layout">
+        <div class="method-steps">
+          <details open>
+            <summary>Camera and motion control</summary>
+            <p>InkWorld takes an image or text prompt, a camera path and a motion intensity. Dense Plücker ray fields encode the path, while a separate signal sets how much the scene moves.</p>
+            <a class="watch-controls" href="static/videos/long_demo.mp4" aria-haspopup="dialog">
+              <svg aria-hidden="true"><use href="#play"/></svg> Watch the control replay
+            </a>
+          </details>
+          <details>
+            <summary>Layer curation</summary>
+            <p>During training, InkWorld separates each clip into semantic layers. Motion scores describe how much each layer moves, from the still contours of buildings to people crossing a street.</p>
+          </details>
+          <details>
+            <summary>Layer-aware flow matching</summary>
+            <p>Spatial weights in the flow-matching loss give greater emphasis to stable regions. Mean normalization preserves motion in dynamic areas. The model uses these maps during training and needs no segmentation at inference.</p>
+          </details>
+        </div>
+        <div class="method-figures">
+          <figure>
+            <a href="static/imgs/overview.png" target="_blank" rel="noopener" aria-label="Open the camera and motion control diagram at full size">
+              <img src="static/imgs/overview.png" width="1871" height="793" loading="lazy" alt="Camera and motion intensity inputs paired with the generated views">
+              <svg aria-hidden="true"><use href="#expand"/></svg>
+            </a>
+            <figcaption>Camera translation, rotation and motion intensity.</figcaption>
+          </figure>
+          <figure>
+            <a href="static/imgs/tagging_sample.png" target="_blank" rel="noopener" aria-label="Open the motion score maps at full size">
+              <img src="static/imgs/tagging_sample.png" width="2530" height="1246" loading="lazy" alt="Chinese painting scenes beside their color-coded layer and motion score maps">
+              <svg aria-hidden="true"><use href="#expand"/></svg>
+            </a>
+            <figcaption>Source paintings and the motion scores of their layers.</figcaption>
+          </figure>
+          <figure>
+            <a href="static/imgs/structure.png" target="_blank" rel="noopener" aria-label="Open the model architecture diagram at full size">
+              <img src="static/imgs/structure.png" width="1779" height="954" loading="lazy" alt="Camera-conditioned Transformer and layer-stratified training loss">
+              <svg aria-hidden="true"><use href="#expand"/></svg>
+            </a>
+            <figcaption>Camera-conditioned inference and layer-stratified training.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation" class="chapter shell" aria-labelledby="citation-title">
+      <div class="section-heading">
+        <h2 id="citation-title"><span lang="zh-Hans">引用</span>Citation</h2>
+        <button class="button" id="copy-bib" type="button" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
+      </div>
+      <pre><code id="bibtex">@misc{liu_inkworld,
+  title = {{InkWorld}: Layer-Curation-Guided Flow Matching for Controllable Chinese-Painting Video Generation},
+  author = {Liu, Shuchun and Shi, Fan and He, Pan and Yuan, Tiancheng and Fan, Xuhui and Li, Bin},
+  howpublished = {OpenReview},
+  url = {https://openreview.net/forum?id=uuUjdY8m8L}
+}</code></pre>
     </section>
   </main>
-  <nav class="chapter-rail" aria-label="Chapter navigation" hidden>
-    <div class="shell chapter-rail-inner">
-      <button type="button" class="chapter-button" id="chapter-prev"><span aria-hidden="true">←</span> <span>Previous</span></button>
-      <span class="chapter-count" id="chapter-count" aria-label="Chapter">01 / 06</span>
-      <button type="button" class="chapter-button" id="chapter-next"><span>Next</span> <span aria-hidden="true">→</span></button>
-    </div>
-  </nav>
-
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <a class="brand" href="#top"><span class="seal" lang="zh-Hans" aria-hidden="true"><span>墨</span><span>境</span></span><span>InkWorld</span></a>
+      <a class="brand" href="#top"><span class="seal" lang="zh-Hans" aria-hidden="true">墨境</span>InkWorld</a>
       <div class="footer-links">
-        <a href="https://openreview.net/forum?id=uuUjdY8m8L">Paper ↗</a>
-        <a href="static/pdfs/InkWorld_Supplement.pdf">Supplementary ↗</a>
-        <a href="https://github.com/inkworlds/inkworlds.github.io">GitHub ↗</a>
+        <a href="https://openreview.net/forum?id=uuUjdY8m8L">Paper</a>
+        <a href="static/pdfs/InkWorld_Supplement.pdf">Supplement</a>
+        <a href="static/audio/credits.html">Sound credits</a>
       </div>
-      <a href="#overview">Back to overview ↑</a>
+      <a href="#overview">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
-  </div>
-  <audio id="chapter-cue" src="static/audio/chapter-paper-turn.wav?v=2" preload="auto" hidden></audio>
-  <div id="scroll-curtain" class="scroll-curtain" aria-hidden="true" hidden></div>
+
+  <dialog id="theater" aria-labelledby="scene-title">
+    <div class="theater-head">
+      <div>
+        <h2 id="scene-title">InkWorld</h2>
+        <p id="scene-detail"></p>
+      </div>
+      <button class="circle" type="button" id="close-theater" aria-label="Close video"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <video id="example-player" controls playsinline loop preload="none" width="1280" height="720"></video>
+    <div class="theater-controls">
+      <div class="speed" role="group" aria-label="Playback speed">
+        <button type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
+        <button type="button" data-speed="1" aria-pressed="true">1×</button>
+        <button type="button" data-speed="1.5" aria-pressed="false">1.5×</button>
+        <button type="button" data-speed="2" aria-pressed="false">2×</button>
+      </div>
+      <div class="gallery-actions">
+        <button class="circle" type="button" id="prev-video" aria-label="Previous clip"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="circle" type="button" id="next-video" aria-label="Next clip"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+  <audio id="chapter-cue" src="static/audio/chapter-paper-turn.wav?v=2" preload="none" hidden></audio>
 </body>
 </html>

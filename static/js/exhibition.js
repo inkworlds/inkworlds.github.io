@@ -1,154 +1,145 @@
 (() => {
   "use strict";
 
-  const root = document.documentElement;
-  const exhibition = document.querySelector("#exhibition");
-  const main = document.querySelector("#main");
-  const film = document.querySelector("#project-film");
-  const preview = document.querySelector("#example-player");
-  const chapterCue = document.querySelector("#chapter-cue");
-  chapterCue.volume = 0.35;
-  const chapters = Array.from(main.querySelectorAll("[data-panel]"));
-  const nav = Array.from(exhibition.querySelectorAll(".site-nav a"));
-  const rail = document.querySelector(".chapter-rail");
-  const previous = document.querySelector("#chapter-prev");
-  const next = document.querySelector("#chapter-next");
-  const count = document.querySelector("#chapter-count");
-  const curtain = document.querySelector("#scroll-curtain");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const header = document.querySelector(".site-header");
+  const menuButton = document.querySelector(".menu-toggle");
+  const navLinks = Array.from(header.querySelectorAll(".site-nav a"));
+  const chapters = navLinks.map(link => document.querySelector(link.hash));
+  const paperSound = document.querySelector("#chapter-cue");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  paperSound.volume = 0.35;
 
-  let current = 0;
-  let transitioning = false;
-  let pendingLocation = false;
-
-  function chapterIndex(hash) {
-    return chapters.findIndex((chapter) => `#${chapter.id}` === hash);
+  function setMenu(open) {
+    header.classList.toggle("menu-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
   }
 
-  function requestedChapter() {
-    return Math.max(0, chapterIndex(location.hash));
-  }
+  header.classList.add("menu-ready");
+  menuButton.hidden = false;
+  menuButton.addEventListener("click", () => setMenu(!header.classList.contains("menu-open")));
 
-  function select(index, focus) {
-    current = index;
-    chapters.forEach((chapter, position) => { chapter.hidden = position !== index; });
-    nav.forEach((link, position) => {
-      if (position === index) link.setAttribute("aria-current", "step");
-      else link.removeAttribute("aria-current");
+  function updateNavigation() {
+    const threshold = header.offsetHeight + 0.28 * innerHeight;
+    let active = 0;
+    chapters.forEach((section, index) => {
+      if (section.getBoundingClientRect().top <= threshold) active = index;
     });
-    previous.disabled = index === 0;
-    next.disabled = index === chapters.length - 1;
-    if (previous.disabled) previous.removeAttribute("aria-label");
-    else previous.setAttribute("aria-label", `Previous chapter: ${nav[index - 1].textContent.trim()}`);
-    if (next.disabled) next.removeAttribute("aria-label");
-    else next.setAttribute("aria-label", `Next chapter: ${nav[index + 1].textContent.trim()}`);
-
-    const twoDigits = (value) => String(value).padStart(2, "0");
-    count.textContent = `${twoDigits(index + 1)} / ${twoDigits(chapters.length)}`;
-    count.setAttribute("aria-label", `Chapter ${index + 1} of ${chapters.length}`);
-    main.scrollTop = 0;
-    if (focus) {
-      const heading = document.getElementById(chapters[index].getAttribute("aria-labelledby"));
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
-    }
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 3) active = chapters.length - 1;
+    if (navLinks[active].hasAttribute("aria-current")) return;
+    navLinks.forEach(link => link.removeAttribute("aria-current"));
+    navLinks[active].setAttribute("aria-current", "location");
   }
 
-  async function turnPage(change, backwards) {
-    if (transitioning) return;
-    transitioning = true;
-    const animate = !reduceMotion.matches && typeof curtain.animate === "function";
-    const sign = backwards ? -1 : 1;
-    const start = `translateX(${sign * 102}%)`;
-    const end = `translateX(${-sign * 102}%)`;
+  window.addEventListener("scroll", updateNavigation, { passive: true });
+  window.addEventListener("resize", updateNavigation);
+  window.addEventListener("load", updateNavigation);
+  updateNavigation();
 
-    try {
-      if (animate) {
-        curtain.hidden = false;
-        await curtain.animate(
-          [{ transform: start }, { transform: "translateX(0)" }],
-          { duration: 260, easing: "cubic-bezier(.65,.05,.35,1)", fill: "forwards" }
-        ).finished;
-      }
-
-      change();
-
-      if (animate) {
-        const revealed = chapters[current];
-        revealed.animate(
-          [{ opacity: 0.7, transform: `translateX(${sign * 15}px)` }, { opacity: 1, transform: "none" }],
-          { duration: 360, easing: "ease-out" }
-        );
-        await curtain.animate(
-          [{ transform: "translateX(0)" }, { transform: end }],
-          { duration: 330, easing: "cubic-bezier(.42,0,.24,1)", fill: "forwards" }
-        ).finished;
-      }
-    } finally {
-      curtain.hidden = true;
-      curtain.getAnimations?.().forEach((animation) => animation.cancel());
-      transitioning = false;
-      if (pendingLocation) {
-        pendingLocation = false;
-        followLocation();
-      }
-    }
-  }
-
-  function goTo(index, updateHistory = true) {
-    if (index < 0 || index >= chapters.length || index === current || transitioning) return;
-    film.pause();
-    preview.pause();
-    chapterCue.currentTime = 0;
-    chapterCue.play().catch(() => {
-      // Browser audio restrictions must never delay navigation.
-    });
-    void turnPage(() => {
-      if (updateHistory) history.pushState(null, "", `#${chapters[index].id}`);
-      select(index, true);
-    }, index < current);
-  }
-
-  function followLocation() {
-    if (transitioning) {
-      pendingLocation = true;
-      return;
-    }
-    goTo(requestedChapter(), false);
-  }
-
-  exhibition.addEventListener("click", (event) => {
+  document.addEventListener("click", event => {
     const link = event.target.closest("a");
-    if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-
-    const index = chapterIndex(link.getAttribute("href"));
-    if (index < 0) return;
-    event.preventDefault();
-    goTo(index);
-  });
-
-  previous.addEventListener("click", () => goTo(current - 1));
-  next.addEventListener("click", () => goTo(current + 1));
-
-  document.addEventListener("keydown", (event) => {
-    if (event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-        event.target.closest("a, button, input, select, textarea, video, [contenteditable]")) return;
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-      event.preventDefault();
-      goTo(current + (event.key === "ArrowLeft" ? -1 : 1));
+    if (link || !header.contains(event.target)) setMenu(false);
+    if (!link || !link.getAttribute("href")?.startsWith("#") ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (link.hash !== location.hash) {
+      paperSound.currentTime = 0;
+      paperSound.play().catch(() => {});
     }
   });
 
-  window.addEventListener("hashchange", followLocation);
-  root.classList.add("deck-ready");
-  rail.hidden = false;
-  select(requestedChapter(), false);
-  root.classList.remove("deck-pending");
-  window.scrollTo(0, 0);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && header.classList.contains("menu-open")) {
+      setMenu(false);
+      menuButton.focus();
+    }
+    if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey ||
+        event.shiftKey || document.querySelector("dialog[open]") ||
+        event.target.closest("a,button,summary,video,input,select,textarea,[contenteditable],.scroll-viewport")) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    const current = navLinks.findIndex(link => link.hasAttribute("aria-current"));
+    const target = navLinks[current + (event.key === "ArrowLeft" ? -1 : 1)];
+    if (target) {
+      event.preventDefault();
+      target.click();
+    }
+  });
 
-  if (chapters[current].id === "film") {
-    film.play().catch(() => {
-      // If audible autoplay is blocked, the native play button remains available.
+  const film = document.querySelector("#project-film");
+  const timeline = document.querySelector(".film-chapters");
+  const moments = Array.from(timeline.querySelectorAll("button"));
+
+  function updateMoment() {
+    const current = moments.filter(button => Number(button.dataset.time) <= film.currentTime).pop();
+    if (!current || current.hasAttribute("aria-current")) return;
+    moments.forEach(button => button.removeAttribute("aria-current"));
+    current.setAttribute("aria-current", "time");
+  }
+
+  timeline.hidden = false;
+  timeline.addEventListener("click", event => {
+    const moment = event.target.closest("[data-time]");
+    if (!moment) return;
+    film.currentTime = Number(moment.dataset.time);
+    film.play().catch(() => {});
+    if (film.getBoundingClientRect().top < header.offsetHeight) {
+      film.closest("figure").scrollIntoView({ block: "start" });
+    }
+  });
+  film.addEventListener("timeupdate", updateMoment);
+  updateMoment();
+
+  // Respect explicit pauses when the visitor scrolls away and comes back.
+  let autoPlay = !reducedMotion.matches && ["", "#top", "#overview", "#film"].includes(location.hash);
+  const filmVisibility = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) {
+      film.pause();
+    } else if (autoPlay && entry.intersectionRatio >= 0.18 && !document.querySelector("dialog[open]")) {
+      autoPlay = false;
+      film.play().catch(error => {
+        // Some browsers require muted autoplay even for this silent film.
+        if (error.name === "NotAllowedError" && !document.querySelector("dialog[open]")) {
+          film.muted = true;
+          film.play().catch(() => {});
+        }
+      });
+    }
+  }, { threshold: [0, 0.18] });
+  film.addEventListener("play", () => { autoPlay = false; });
+  filmVisibility.observe(film);
+
+  const steps = Array.from(document.querySelectorAll(".method-steps details"));
+  const diagrams = document.querySelectorAll(".method-figures figure");
+  function showDiagram(index) {
+    steps.forEach((step, position) => {
+      step.open = position === index;
+      diagrams[position].hidden = position !== index;
     });
   }
+  steps.forEach((step, index) => {
+    step.querySelector("summary").addEventListener("click", event => {
+      event.preventDefault();
+      showDiagram(index);
+    });
+  });
+  showDiagram(0);
+
+  const copy = document.querySelector("#copy-bib");
+  const citation = document.querySelector("#bibtex");
+  const feedback = copy.querySelector("span");
+  let resetLabel;
+  copy.hidden = false;
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(citation.textContent);
+      feedback.textContent = "Copied";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(citation);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      feedback.textContent = "Select & copy";
+    }
+    clearTimeout(resetLabel);
+    resetLabel = setTimeout(() => { feedback.textContent = "Copy BibTeX"; }, 2600);
+  });
 })();
