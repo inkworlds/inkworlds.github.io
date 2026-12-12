@@ -65,7 +65,7 @@ svg {
   align-items: center;
   height: calc(var(--nav-height) - 1px);
 }
-.brand, .repo-link, .site-nav a, .footer-inner a, .button, .viewer a { text-decoration: none; }
+.brand, .site-nav a, .footer-inner a, .button, .viewer a { text-decoration: none; }
 .brand {
   display: inline-flex;
   align-items: center;
@@ -96,8 +96,7 @@ svg {
   align-items: center;
 }
 .site-nav { gap: clamp(18px, 2.45vw, 42px); }
-.site-nav a, .repo-link { font-size: .92rem; font-weight: 500; }
-.site-nav a { position: relative; line-height: 2.7; }
+.site-nav a { position: relative; font-size: .92rem; font-weight: 500; line-height: 2.7; }
 .site-nav a::after {
   content: "";
   position: absolute;
@@ -109,11 +108,8 @@ svg {
   transform: scaleX(0);
   transition: transform .25s ease;
 }
-.site-nav a[aria-current], .site-nav a:hover, .repo-link:hover, .footer-inner a:hover { color: var(--cinnabar); }
+.site-nav a[aria-current], .site-nav a:hover { color: var(--cinnabar); }
 .site-nav a[aria-current]::after { transform: scaleX(1); }
-.repo-link { justify-self: end; gap: .52em; }
-.repo-link svg:first-child { width: 20px; height: 20px; }
-.repo-link svg:last-child { width: 15px; }
 .menu-toggle { display: none; }
 
 /* The two sides are frames from the InkWorld collection, printed into the paper. */
@@ -487,7 +483,8 @@ summary:hover { color: var(--cinnabar); }
 }
 .site-footer { background: #1b3330; color: #f7f6eb; font-size: .9rem; }
 .footer-inner { padding: 28px 0; justify-content: space-between; gap: 15px; }
-.footer-links { gap: 25px; }
+.footer-links { gap: 25px; flex-wrap: wrap; }
+.repo-link { gap: .4em; }
 .footer-inner .brand { font-size: 1.3rem; }
 .footer-inner a:hover { color: #e2c39d; }
 .paper-section:not(#abstract) { max-width: 78ch; margin-inline: auto; padding-inline: 16px; }
@@ -511,7 +508,6 @@ summary:hover { color: var(--cinnabar); }
 @media (max-width: 900px) {
   :root { --nav-height: 62px; --gutter: 5vw; }
   .header-inner { display: flex; justify-content: space-between; gap: 19px; flex-wrap: wrap; }
-  .repo-link { margin-left: auto; }
   .menu-toggle { display: grid; place-items: center; width: 36px; height: 42px; }
   .menu-toggle svg { width: 24px; height: 24px; }
   .brand { font-size: 1.38rem; }
@@ -555,10 +551,13 @@ summary:hover { color: var(--cinnabar); }
   #citation .section-heading { align-items: center; flex-direction: row; }
 }
 
+@media (max-width: 720px) {
+  .footer-inner { flex-wrap: wrap; font-size: .85rem; }
+  .footer-links { order: 3; width: 100%; gap: 16px; }
+}
 @media (max-width: 630px) {
   :root { --space: 46px; }
   .header-inner { gap: 11px; }
-  .repo-link svg:last-child { display: none; }
   .brand { font-size: 1.28rem; }
   .seal { width: 23px; height: 30px; font-size: 13px; }
   .masthead { padding-top: 36px; }
@@ -600,8 +599,6 @@ summary:hover { color: var(--cinnabar); }
   #theater { width: calc(100% - 18px); max-width: none; }
   .theater-head, .theater-controls { padding: 11px; gap: 8px; }
   .speed button { font-size: .85rem; padding: 8px 10px; }
-  .footer-inner { flex-wrap: wrap; font-size: .85rem; }
-  .footer-links { order: 3; width: 100%; gap: 16px; }
 }
 @media (max-width: 420px) {
   .paper-links .button { padding-inline: 10px; font-size: .78rem; }
@@ -609,6 +606,7 @@ summary:hover { color: var(--cinnabar); }
   .speed button { padding: 8px 7px; }
 }
 @media (max-width: 365px) {
+  .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
   .paper-links svg { display: none; }
   .film-chapters span { display: block; }
   #copy-bib svg { display: none; }
