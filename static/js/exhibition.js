@@ -121,25 +121,4 @@
     });
   });
   showDiagram(0);
-
-  const copy = document.querySelector("#copy-bib");
-  const citation = document.querySelector("#bibtex");
-  const feedback = copy.querySelector("span");
-  let resetLabel;
-  copy.hidden = false;
-  copy.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(citation.textContent);
-      feedback.textContent = "Copied";
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(citation);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      feedback.textContent = "Select & copy";
-    }
-    clearTimeout(resetLabel);
-    resetLabel = setTimeout(() => { feedback.textContent = "Copy BibTeX"; }, 2600);
-  });
 })();

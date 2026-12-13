@@ -168,6 +168,13 @@ h1 > span {
 .authors li, .institutions li { white-space: nowrap; }
 .authors { font: 1.1rem/1.5 var(--serif); }
 sup { color: var(--cinnabar); margin-inline: .15em; font: 500 .65em/1 var(--sans); vertical-align: super; }
+.corresponding-icon {
+  display: inline-block;
+  width: 1.3em;
+  height: 1.3em;
+  margin-inline-start: .22em;
+  vertical-align: -.21em;
+}
 .institutions { margin-top: 6px; color: #424e47; font-size: .86rem; gap: 3px 16px; }
 .paper-links { justify-content: center; gap: 12px; margin-top: 23px; }
 .button, .circle, .collection-switch button, .speed button {
@@ -186,8 +193,6 @@ sup { color: var(--cinnabar); margin-inline: .15em; font: 500 .65em/1 var(--sans
   border-radius: 7px;
 }
 .button:hover { border-color: var(--jade); color: var(--jade); background: white; transform: translateY(-1px); }
-.primary { color: #fff; background: var(--jade); border-color: var(--jade); }
-.primary:hover { background: #183b38; color: white; }
 .film {
   width: min(850px, 67vw);
   margin: clamp(30px, 2.5vw, 42px) auto var(--space);
@@ -473,14 +478,6 @@ summary:hover { color: var(--cinnabar); }
   border-radius: 50%;
 }
 .method-figures a:hover svg { background: var(--jade); color: white; }
-#citation pre {
-  background: #eeeee5;
-  border-left: 3px solid var(--jade);
-  padding: 24px 28px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font: .96rem/1.72 Consolas, "Courier New", monospace;
-}
 .site-footer { background: #1b3330; color: #f7f6eb; font-size: .9rem; }
 .footer-inner { padding: 28px 0; justify-content: space-between; gap: 15px; }
 .footer-links { gap: 25px; flex-wrap: wrap; }
@@ -548,7 +545,6 @@ summary:hover { color: var(--cinnabar); }
   .method-steps summary { font-size: 1.15rem; padding-block: 14px; }
   .scroll-picker { grid-template-columns: 1fr 1fr; }
   .scroll-picker img { aspect-ratio: 4; }
-  #citation .section-heading { align-items: center; flex-direction: row; }
 }
 
 @media (max-width: 720px) {
@@ -594,8 +590,6 @@ summary:hover { color: var(--cinnabar); }
   .scroll-viewport { height: clamp(235px, 66vw, 300px); }
   .viewer figcaption { font-size: .82rem; }
   .method-figures a { padding: 5px; }
-  #citation pre { font-size: .82rem; padding: 16px 13px; }
-  #citation .button { font-size: .8rem; }
   #theater { width: calc(100% - 18px); max-width: none; }
   .theater-head, .theater-controls { padding: 11px; gap: 8px; }
   .speed button { font-size: .85rem; padding: 8px 10px; }
@@ -609,7 +603,6 @@ summary:hover { color: var(--cinnabar); }
   .footer-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
   .paper-links svg { display: none; }
   .film-chapters span { display: block; }
-  #copy-bib svg { display: none; }
 }
 @media (max-height: 530px) and (orientation: landscape) {
   #theater { width: min(100% - 14px, (100dvh - 106px) * 16 / 9); }

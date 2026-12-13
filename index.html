@@ -16,20 +16,19 @@
   <meta property="og:title" content="InkWorld 1.0">
   <meta property="og:description" content="Controllable video generation from traditional Chinese paintings.">
   <meta property="og:image" content="https://inkworlds.github.io/static/art/thousand-li-hero.webp">
-  <link rel="stylesheet" href="static/css/handscroll.css?v=7">
-  <script src="static/js/exhibition.js?v=6" defer></script>
+  <link rel="stylesheet" href="static/css/handscroll.css?v=8">
+  <script src="static/js/exhibition.js?v=7" defer></script>
   <script src="static/js/handscroll.js?v=6" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
     <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
-    <symbol id="article" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></symbol>
+    <symbol id="envelope" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 5C9 3 6 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></symbol>
     <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .6A11.7 11.7 0 0 0 8.3 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1.1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.4-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2 1.9-.6 4-.6 5.9 0C17.2 5 18.2 5.3 18.2 5.3c.6 1.6.2 2.8.1 3.1a4.5 4.5 0 0 1 1.2 3.2c0 4.5-2.7 5.5-5.3 5.8.4.4.8 1 .8 2.1v3.3c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
-    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
   </svg>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -68,7 +67,7 @@
           <li>Pan He<sup>3</sup></li>
           <li>Tiancheng Yuan<sup>1</sup></li>
           <li>Xuhui Fan<sup>4</sup></li>
-          <li>Bin Li<sup>1*</sup></li>
+          <li>Bin Li<sup>1<svg class="corresponding-icon" role="img" aria-label="Corresponding author"><use href="#envelope"/></svg></sup></li>
         </ul>
         <ul class="institutions" aria-label="Institutions">
           <li><sup>1</sup>Fudan University</li>
@@ -77,9 +76,6 @@
           <li><sup>4</sup>Macquarie University</li>
         </ul>
         <div class="paper-links">
-          <a class="button primary" href="https://openreview.net/forum?id=uuUjdY8m8L" target="_blank" rel="noopener">
-            <svg aria-hidden="true"><use href="#article"/></svg> Paper
-          </a>
           <a class="button" id="evaluation-protocols" href="static/pdfs/InkWorld_Supplement.pdf" target="_blank" rel="noopener">
             <svg aria-hidden="true"><use href="#book"/></svg> Supplement
           </a>
@@ -146,7 +142,7 @@
             <li>Department of Computer Science and Software Engineering, Auburn University</li>
             <li>School of Computing, Macquarie University</li>
           </ol>
-          <p>† Shuchun Liu and Fan Shi contributed equally.<br>* Corresponding author Bin Li</p>
+          <p>† Shuchun Liu and Fan Shi contributed equally.<br>Bin Li is the corresponding author.</p>
         </details>
       </div>
       <div id="paper-abstract">
@@ -215,7 +211,7 @@
         <div class="method-steps">
           <details open>
             <summary>Camera and motion control</summary>
-            <p>InkWorld takes an image or text prompt, a camera path and a motion intensity. Dense Plücker ray fields encode the path, while a separate signal sets how much the scene moves.</p>
+            <p>In the painting-based demo, InkWorld starts from a source painting and uses a text prompt to describe what happens in the scene. The camera path sets the viewer’s position and viewing direction. A separate motion setting controls how much objects in the scene move.</p>
             <a class="watch-controls" href="static/videos/long_demo.mp4" aria-haspopup="dialog">
               <svg aria-hidden="true"><use href="#play"/></svg> Watch the control replay
             </a>
@@ -258,21 +254,13 @@
     <section id="citation" class="chapter shell" aria-labelledby="citation-title">
       <div class="section-heading">
         <h2 id="citation-title"><span lang="zh-Hans">引用</span>Citation</h2>
-        <button class="button" id="copy-bib" type="button" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button>
       </div>
-      <pre><code id="bibtex">@misc{liu_inkworld,
-  title = {{InkWorld}: Layer-Curation-Guided Flow Matching for Controllable Chinese-Painting Video Generation},
-  author = {Liu, Shuchun and Shi, Fan and He, Pan and Yuan, Tiancheng and Fan, Xuhui and Li, Bin},
-  howpublished = {OpenReview},
-  url = {https://openreview.net/forum?id=uuUjdY8m8L}
-}</code></pre>
     </section>
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">
       <a class="brand" href="#top"><span class="seal" lang="zh-Hans" aria-hidden="true">墨境</span>InkWorld</a>
       <div class="footer-links">
-        <a href="https://openreview.net/forum?id=uuUjdY8m8L">Paper</a>
         <a href="static/pdfs/InkWorld_Supplement.pdf">Supplement</a>
         <a class="repo-link" href="https://github.com/inkworlds/inkworlds.github.io" target="_blank" rel="noopener" aria-label="View this site on GitHub">
           <svg aria-hidden="true"><use href="#github"/></svg> GitHub
