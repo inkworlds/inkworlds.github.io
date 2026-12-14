@@ -192,7 +192,8 @@ sup { color: var(--cinnabar); margin-inline: .15em; font: 500 .65em/1 var(--sans
   background: #faf8f2de;
   border-radius: 7px;
 }
-.button:hover { border-color: var(--jade); color: var(--jade); background: white; transform: translateY(-1px); }
+.button:disabled { opacity: .68; }
+.button:not(:disabled):hover { border-color: var(--jade); color: var(--jade); background: white; transform: translateY(-1px); }
 .film {
   width: min(850px, 67vw);
   margin: clamp(30px, 2.5vw, 42px) auto var(--space);
