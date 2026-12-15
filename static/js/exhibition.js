@@ -64,6 +64,7 @@
   });
 
   const film = document.querySelector("#project-film");
+  film.volume = 0.5;
   const timeline = document.querySelector(".film-chapters");
   const moments = Array.from(timeline.querySelectorAll("button"));
 
@@ -95,7 +96,7 @@
     } else if (autoPlay && entry.intersectionRatio >= 0.18 && !document.querySelector("dialog[open]")) {
       autoPlay = false;
       film.play().catch(error => {
-        // Some browsers require muted autoplay even for this silent film.
+        // Fall back to muted playback when the browser blocks autoplay with sound.
         if (error.name === "NotAllowedError" && !document.querySelector("dialog[open]")) {
           film.muted = true;
           film.play().catch(() => {});
